@@ -14,7 +14,7 @@ class AgentState(TypedDict):
     seat: str
     user_name: str
 
-llm = ChatGroq(api_key=os.environ.get("GROQ_API_KEY"), model="llama-3.3-70b-versatile", temperature=0)
+llm = ChatGroq(api_key=os.environ.get("GROQ_API_KEY"), model="openai/gpt-oss-20b", temperature=0)
 
 def memory_node(state: AgentState):
     prompt = f"Current context: MOVIE:{state.get('movie')} TIME:{state.get('time')} SEAT:{state.get('seat')} USER:{state.get('user_name')}\n"
